@@ -10,9 +10,12 @@ import { ProjectGallerySection } from "@/components/sections/project-gallery-sec
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { SkillsSection } from "@/components/sections/skills-section";
 import { useProject } from "@/hooks/use-project";
+import { useCatMode } from "@/hooks/use-cat-mode";
+import { CatOverlay } from "@/components/shared/cat-overlay";
 
 export const HomePage = () => {
   const { getProjects } = useProject();
+  const isCatMode = useCatMode();
 
   useEffect(() => {
     getProjects();
@@ -21,6 +24,7 @@ export const HomePage = () => {
   return (
     <>
       <HeaderLayout />
+      {isCatMode && <CatOverlay />}
       <main className="flex flex-col gap-24">
         <ProfileSection />
         <AboutSection />
